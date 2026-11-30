@@ -1,362 +1,717 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>NUAPSI | Fisioterapia, Pilates, Psicologia e Nutrição em Águas Claras (DF)</title>
+  <meta name="description" content="Centro Clínico NUAPSI: psicologia, nutrição, fisioterapia e pilates em 4 unidades em Águas Claras e Sobradinho (DF). Agende pelo WhatsApp.">
+  <link rel="canonical" href="https://nuapsi.com.br/">
+  <meta name="theme-color" content="#2E1A5A">
 
-<title>Nuapsi | Psicologia, Nutrição e Fisioterapia em Águas Claras - Brasília</title>
+  <!-- Open Graph: como o link aparece quando é compartilhado no WhatsApp/Instagram -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Centro Clínico NUAPSI">
+  <meta property="og:url" content="https://nuapsi.com.br/">
+  <meta property="og:title" content="Centro Clínico NUAPSI | Fisioterapia, Pilates e Psicologia no DF">
+  <meta property="og:description" content="Cuidar de pessoas em todas as fases da vida. Psicologia, nutrição, fisioterapia e pilates em 4 unidades no DF.">
+  <meta property="og:image" content="https://nuapsi.com.br/assets/images/og-nuapsi.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Centro Clínico NUAPSI: psicologia, nutrição e fisioterapia">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <!-- Proteção: o navegador só carrega scripts, fontes e mídia de endereços permitidos.
+       O GitHub Pages não lê .htaccess nem _headers, por isso a regra fica aqui.
+       Se adicionar um serviço externo (Analytics, mapa etc.), inclua o endereço dele. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://api.web3forms.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
 
-<meta name="description" content="Clínica Nuapsi em Águas Claras - Brasília. Atendimento em psicologia, nutrição e fisioterapia com abordagem humanizada. Terapia presencial e online para ansiedade, depressão, burnout, reabilitação física e equilíbrio emocional.">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
 
-<link rel="icon" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preload" as="image" href="assets/images/poster-hero.webp" type="image/webp">
 
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-
-<link rel="stylesheet" href="style.css">
-
+  <!-- Dados estruturados: ajudam o Google a entender que isto é uma clínica -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MedicalClinic",
+    "name": "Centro Clínico NUAPSI",
+    "slogan": "Cuidar de pessoas em todas as fases da vida",
+    "description": "Psicologia, nutrição, fisioterapia e pilates em 4 unidades: três em Águas Claras e uma em Sobradinho (DF).",
+    "url": "https://nuapsi.com.br/",
+    "medicalSpecialty": ["Physiotherapy", "DietNutrition"],
+    "logo": "https://nuapsi.com.br/assets/icons/favicon.svg",
+    "telephone": "+55 61 99318-8682",
+    "availableService": [
+      { "@type": "MedicalTherapy", "name": "Fisioterapia" },
+      { "@type": "MedicalTherapy", "name": "Pilates" },
+      { "@type": "MedicalTherapy", "name": "Psicoterapia" },
+      { "@type": "MedicalTherapy", "name": "Nutrição" }
+    ],
+    "areaServed": { "@type": "AdministrativeArea", "name": "Distrito Federal" },
+    "image": "https://nuapsi.com.br/assets/images/og-nuapsi.jpg",
+    "sameAs": ["https://www.instagram.com/nuapsi_/"],
+    "department": [
+        {
+          "@type": "MedicalClinic",
+          "name": "NUAPSI Águas Claras Shopping",
+          "telephone": "+55 61 99318-8682",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Av. das Araucárias, 1835/2005, 3º andar, salas 303/304",
+            "addressLocality": "Águas Claras, Brasília",
+            "addressRegion": "DF",
+            "addressCountry": "BR",
+            "postalCode": "71936-250"
+          }
+        },
+        {
+          "@type": "MedicalClinic",
+          "name": "NUAPSI AMMA",
+          "telephone": "+55 61 99580-7784",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Av. das Araucárias, 785, 3º andar, sala 314 (Hospital Amma)",
+            "addressLocality": "Águas Claras, Brasília",
+            "addressRegion": "DF",
+            "addressCountry": "BR"
+          }
+        },
+        {
+          "@type": "MedicalClinic",
+          "name": "NUAPSI One",
+          "telephone": "+55 61 99520-9443",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "R. das Paineiras, Lote 06, 2º andar, sala 39",
+            "addressLocality": "Águas Claras, Brasília",
+            "addressRegion": "DF",
+            "addressCountry": "BR"
+          }
+        },
+        {
+          "@type": "MedicalClinic",
+          "name": "NUAPSI Sobradinho",
+          "telephone": "+55 61 99561-8604",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Residencial Morada dos Nobres",
+            "addressLocality": "Sobradinho, Brasília",
+            "addressRegion": "DF",
+            "addressCountry": "BR"
+          }
+        }]
+  }
+  </script>
+  <!-- FAQ estruturado: pode aparecer como perguntas expandidas no Google e ajuda buscadores com IA.
+       Mantenha igual às perguntas visíveis na seção #faq. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Preciso de pedido médico para fazer fisioterapia?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Depende da forma de atendimento. No particular, não é obrigatório: o fisioterapeuta faz a própria avaliação. Pelo plano de saúde, é obrigatório apresentar o pedido médico com carimbo do médico, CID e data de no máximo 30 dias. Se tiver exames ou laudos, traga na primeira consulta."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Nunca fiz pilates. Posso começar?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Pode. Antes da primeira aula fazemos uma avaliação para adaptar os exercícios ao seu corpo e ao seu momento."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Vocês atendem convênio?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Atendemos diversos convênios. No Centro Clínico Nuapsi, buscamos facilitar o seu acesso ao cuidado com a saúde. Trabalhamos com diversos convênios, oferecendo atendimento em Psicologia, Fisioterapia e Nutrição. Veja a lista na seção Convênios e consulte pelo WhatsApp se seu convênio está disponível e agende seu atendimento."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "A psicoterapia pode ser online?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sim! A NUAPSI oferece atendimento em psicoterapia online, com sigilo e acolhimento. Fale com a gente pelo WhatsApp para saber mais e agendar."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Quanto tempo dura cada sessão?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A aula de pilates dura 1 hora. As sessões de fisioterapia, psicologia e nutrição duram 40 minutos."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Onde ficam as unidades?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A NUAPSI tem 4 unidades. Em Águas Claras: Águas Claras Shopping (Av. das Araucárias, 1835/2005, salas 303/304), AMMA (Hospital Amma, Av. das Araucárias, 785, sala 314) e One (R. das Paineiras, Lote 06, sala 39). Em Sobradinho: Residencial Morada dos Nobres. Cada unidade tem o próprio WhatsApp."
+        }
+      }
+    ]
+  }
+  </script>
 </head>
-
 <body>
-
-<header>
-
-<h2>Nuapsi</h2>
-
-<nav>
-
-<a href="#missao">Missão, Visão e Valores</a>
-<a href="#quem">Quem Somos</a>
-<a href="#servicos">Serviços</a>
-<a href="#localizacao">Localização</a>
-
-<a href="https://wa.me/5561993188682" target="_blank">
-Agende sua consulta
-</a>
-
-</nav>
-
-</header>
-
-
-<section class="hero">
-
-<h1>Psicologia, Nutrição e Fisioterapia em Águas Claras – Atendimento Presencial e Online</h1>
-
-<p>
-
-A Nuapsi é uma clínica de saúde integrativa localizada em Águas Claras, Brasília,
-oferecendo atendimento em psicologia, nutrição e fisioterapia com abordagem humanizada.
-
-Nosso objetivo é promover equilíbrio entre mente e corpo, ajudando cada pessoa
-a desenvolver saúde emocional, bem-estar e qualidade de vida.
-
-</p>
-
-<a class="btn-primary" href="https://wa.me/5561993188682" target="_blank">
-
-Agende sua consulta
-
-</a>
-
-</section>
-
-
-<section id="missao">
-
-<h2>Missão, Visão e Valores</h2>
-
-<br>
-
-<div class="cards">
-
-<div class="card">
-
-<h3>Missão</h3>
-
-<p>
-
-Promover saúde mental e qualidade de vida através de atendimento
-humanizado, acessível e ético.
-
-</p>
-
-</div>
-
-
-<div class="card">
-
-<h3>Visão</h3>
-
-<p>
-
-Ser referência em cuidado psicológico e saúde integrativa em Brasília.
-
-</p>
-
-</div>
-
-
-<div class="card">
-
-<h3>Valores</h3>
-
-<p>
-
-Empatia, respeito, ética profissional e desenvolvimento humano.
-
-</p>
-
-</div>
-
-</div>
-
-</section>
-
-
-<section id="quem">
-
-<h2>Quem Somos</h2>
-
-<br>
-
-<p>
-
-A Nuapsi é um núcleo de apoio psicológico e saúde integrativa localizado em
-Águas Claras, Brasília.
-
-Nosso trabalho é oferecer cuidado emocional e acompanhamento profissional
-para pessoas que buscam equilíbrio, autoconhecimento e desenvolvimento pessoal.
-
-</p>
-
-<p>
-
-Além do atendimento psicológico, oferecemos também acompanhamento nutricional,
-auxiliando pessoas que desejam melhorar sua relação com a alimentação,
-qualidade de vida e saúde física.
-
-Acreditamos que mente e corpo caminham juntos na construção de uma vida
-mais saudável e equilibrada.
-
-</p>
-
-<p>
-
-<strong>Atendimento presencial em Águas Claras – Brasília e também online.</strong>
-
-</p>
-
-<p>
-
-Aceitamos diversos planos de saúde para facilitar o acesso ao cuidado psicológico.
-
-</p>
-
-</section>
-
-
-<section id="servicos">
-
-<h2>Nossos Serviços</h2>
-
-<br>
-
-<div class="cards">
-
-<div class="card">
-
-<h3>Psicoterapia</h3>
-
-<p>
-
-Atendimento psicológico para ansiedade, depressão, burnout,
-relacionamentos e desenvolvimento pessoal.
-
-</p>
-
-</div>
-
-
-<div class="card">
-
-<h3>Nutrição</h3>
-
-<p>
-
-Acompanhamento nutricional individualizado para promover
-hábitos alimentares mais saudáveis e equilíbrio físico.
-
-</p>
-
-</div>
-
-
-<div class="card">
-
-<h3>Saúde Integrativa</h3>
-
-<p>
-
-Cuidamos da mente e do corpo de forma integrada, buscando
-bem-estar emocional e qualidade de vida.
-
-</p>
-
-</div>
-
-
-<div class="card">
-
-<h3>Fisioterapia</h3>
-
-<p>
-
-Atendimento fisioterapêutico especializado, com foco em
-reabilitação, alívio de dores e melhora da mobilidade e qualidade de vida.
-
-</p>
-
-</div>
-
-</div>
-
-</section>
-
-
-<section>
-
-<h2>Saúde Mental na Prática</h2>
-
-<br>
-
-<div class="cards">
-
-<div class="card">
-
-<h3>A importância do cuidado emocional</h3>
-
-<p>
-
-Cuidar da saúde mental melhora relações pessoais, desempenho
-profissional e qualidade de vida.
-
-</p>
-
-</div>
-
-
-<div class="card">
-
-<h3>Quando buscar ajuda</h3>
-
-<p>
-
-Procurar terapia é um passo importante para compreender emoções,
-organizar pensamentos e viver com mais equilíbrio.
-
-</p>
-
-</div>
-
-
-<div class="card">
-
-<h3>Como ajudamos</h3>
-
-<p>
-
-Atendimento humanizado com foco no bem-estar emocional,
-autoconhecimento e desenvolvimento pessoal.
-
-</p>
-
-</div>
-
-</div>
-
-</section>
-
-
-<section id="localizacao">
-
-<h2>Clínica em Águas Claras – Brasília</h2>
-
-<br>
-
-<p>
-
-A Nuapsi está localizada em Águas Claras, Brasília, oferecendo um
-ambiente acolhedor e confortável para atendimento psicológico
-e acompanhamento nutricional.
-
-</p>
-
-<p>
-
-<strong>
-
-📍 Av. das Araucárias, 1835/2005  
-Shopping Águas Claras  
-3º andar – salas 303/304  
-Brasília - DF  
-CEP 71936-250
-
-</strong>
-
-</p>
-
-<br>
-
-<a class="btn-primary" href="https://maps.app.goo.gl/AmxNRh3ivs6Qd6wP9" target="_blank">
-
-Ver no Google Maps
-
-</a>
-
-</section>
-
-
-<section class="cta-final" id="consulta">
-
-<h2>Pronto para dar o próximo passo?</h2>
-
-<br>
-
-<a class="btn-primary" href="https://wa.me/5561993188682" target="_blank">
-
-Agende sua consulta
-
-</a>
-
-</section>
-
-
-<footer>
-
-<p>
-
-📍 Av. das Araucárias, 1835/2005  
-Shopping Águas Claras – 3º andar  
-Brasília - DF
-
-</p>
-
-<p>
-
-Nuapsi © Todos os direitos reservados
-
-</p>
-
-</footer>
-
-
-<a href="https://wa.me/5561993188682" class="whatsapp-button" target="_blank">
-
-<img src="./assets/zap img.png" alt="Contato via WhatsApp Nuapsi">
-
-</a>
-
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+  <!-- ============ CABEÇALHO ============ -->
+  <header class="site-header" id="topo">
+    <div class="container header-inner">
+      <a href="#inicio" class="logo"><span class="logo-kicker">Centro Clínico</span> <span class="logo-mark">nuapsi</span></a>
+
+      <button class="nav-toggle" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+        <span></span><span></span>
+      </button>
+
+      <nav class="nav" id="menu" aria-label="Menu principal">
+        <a href="#fisioterapia">Fisioterapia</a>
+        <a href="#pilates">Pilates</a>
+        <a href="#psicologia">Psicologia</a>
+        <a href="#nutricao">Nutrição</a>
+        <a href="#convenios">Convênios</a>
+        <a href="#contato">Contato</a>
+        <a class="btn btn-sm btn-primary nav-cta" href="#unidades">Agendar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- ============ HERO COM VÍDEO ============ -->
+    <!-- Vídeos e fotos reais do estúdio da NUAPSI (enviados pela clínica). -->
+    <section class="hero" id="inicio" aria-labelledby="hero-titulo">
+      <div class="media hero-media" data-label="Vídeo: estúdio de pilates da NUAPSI">
+        <video poster="assets/images/poster-hero.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+          <source src="assets/videos/hero.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="hero-shade" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <p class="eyebrow hero-in" style="--d:0">Centro Clínico · Psicologia | Nutrição | Fisioterapia</p>
+        <h1 id="hero-titulo" class="hero-in" style="--d:1">Cuidar de pessoas<br><em>em todas as fases da vida.</em></h1>
+        <p class="hero-text hero-in" style="--d:2">Fisioterapia, pilates, psicologia e nutrição no mesmo lugar, com um plano pensado para você e uma equipe que conversa entre si.</p>
+        <div class="hero-actions hero-in" style="--d:3">
+          <a class="btn btn-sun" href="#unidades">Agendar pelo WhatsApp</a>
+          <a class="btn btn-ghost" href="#pilates">Conhecer o pilates</a>
+        </div>
+      </div>
+
+      <a href="#convenios" class="scroll-cue" aria-label="Rolar para a próxima seção"><span></span></a>
+    </section>
+
+    <!-- Faixa em movimento -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Fisioterapia</span><span>Pilates</span><span>Psicologia</span><span>Nutrição</span>
+        <span>Fisioterapia</span><span>Pilates</span><span>Psicologia</span><span>Nutrição</span>
+        <span>Fisioterapia</span><span>Pilates</span><span>Psicologia</span><span>Nutrição</span>
+        <span>Fisioterapia</span><span>Pilates</span><span>Psicologia</span><span>Nutrição</span>
+      </div>
+    </div>
+
+    <!-- ============ CONVÊNIOS ============ -->
+    <!-- Lista tirada do Instagram da NUAPSI (nov/2026), em ordem alfabética.
+         Para incluir um convênio, copie uma linha <li> e troque o nome.
+         data-busca = outros nomes que a pessoa pode digitar na busca (sem acento, separados por espaço). -->
+    <section class="section convenios" id="convenios" aria-labelledby="convenios-titulo">
+      <div class="container">
+        <div class="convenios-head" data-reveal>
+          <div>
+            <p class="eyebrow">Convênios</p>
+            <h2 id="convenios-titulo">Atendemos mais de 30 convênios</h2>
+          </div>
+          <div>
+            <p>Psicologia, fisioterapia e nutrição pelo seu plano de saúde. A cobertura pode variar conforme o plano e o serviço: confirme com a unidade antes de agendar.</p>
+            <div class="plans-search" data-plans-search hidden>
+              <label for="busca-convenio">Procure o seu convênio</label>
+              <input id="busca-convenio" type="search" placeholder="Ex.: Unimed, GDF Saúde, Saúde Caixa" autocomplete="off">
+            </div>
+          </div>
+        </div>
+
+        <ul class="plans" data-reveal style="--d:1">
+          <li class="plan">AFEB</li>
+          <li class="plan">AFFEGO</li>
+          <li class="plan">Anafe Saúde</li>
+          <li class="plan">ASTE</li>
+          <li class="plan" data-busca="bradesco">Bradesco Saúde</li>
+          <li class="plan">CAESAN</li>
+          <li class="plan" data-busca="careplus">Care Plus</li>
+          <li class="plan">Casec (Codevasf)</li>
+          <li class="plan" data-busca="embrapa">Casembrapa</li>
+          <li class="plan">CNTI</li>
+          <li class="plan">Conab</li>
+          <li class="plan">FAPES (BNDES)</li>
+          <li class="plan">Fascal</li>
+          <li class="plan" data-busca="inas gdf">GDF Saúde</li>
+          <li class="plan" data-busca="life">Life Empresarial Saúde</li>
+          <li class="plan">Omint</li>
+          <li class="plan" data-busca="policia federal">PF Saúde</li>
+          <li class="plan" data-busca="planassiste mpu ministerio publico">Plan-Assiste (MPU)</li>
+          <li class="plan" data-busca="plasjmu justica militar">PLAS/JMU</li>
+          <li class="plan" data-busca="pmdf">Polícia Militar do DF</li>
+          <li class="plan" data-busca="correios">Postal Saúde</li>
+          <li class="plan" data-busca="prosaude camara">Pró-Saúde (Câmara dos Deputados)</li><!-- [CONFIRMAR] logo azul "Pró-Saúde" do post -->
+          <li class="plan" data-busca="prosaude tribunal justica">Pró-Saúde TJDFT</li>
+          <li class="plan" data-busca="prosocial trf">Pro-Social</li>
+          <li class="plan">PROASA</li>
+          <li class="plan">Real Grandeza Saúde</li>
+          <li class="plan">Real Grandeza (Salvus e Salutem)</li>
+          <li class="plan" data-busca="caixa">Saúde Caixa</li>
+          <li class="plan" data-busca="unimed">Seguros Unimed</li>
+          <li class="plan">Serpro</li>
+          <li class="plan" data-busca="senado">SIS (Senado Federal)</li>
+          <li class="plan" data-busca="receita federal">Sindifisco Nacional</li>
+          <li class="plan" data-busca="stfmed supremo">STF-Med</li>
+          <li class="plan" data-busca="tre saude eleitoral">TRE-Saúde/DF</li>
+          <li class="plan" data-busca="trt trt5">TRT5 Saúde</li>
+          <li class="plan" data-busca="tst">TST Saúde</li>
+        </ul>
+
+        <p class="plans-empty" role="status" hidden>Não encontramos esse nome na lista, mas a lista pode não estar completa. <a href="#unidades">Pergunte no WhatsApp da unidade →</a></p>
+        <a class="text-link plans-more" href="#unidades">Não achou o seu? Consulte no WhatsApp →</a>
+      </div>
+    </section>
+
+    <!-- ============ CUIDADO INTEGRADO ============ -->
+    <section class="section integrado" id="integrado" aria-labelledby="integrado-titulo">
+      <div class="container integrado-grid">
+        <div data-reveal>
+          <p class="eyebrow">Por que a NUAPSI</p>
+          <h2 id="integrado-titulo">Uma equipe olhando para você por inteiro</h2>
+        </div>
+        <p class="lead" data-reveal style="--d:1">Dor, rotina, sono, alimentação e emoções andam juntos. Aqui, fisioterapeutas, instrutores de pilates, psicólogos e nutricionistas trocam informações (com o seu consentimento) para que cada etapa do cuidado faça sentido com a outra.</p>
+      </div>
+
+      <div class="container pillars">
+        <a class="pillar pillar-fisio" href="#fisioterapia" data-reveal style="--d:0">
+          <span class="pillar-tag">Movimento</span>
+          <h3>Fisioterapia</h3>
+          <p>Avaliação detalhada e tratamento individual para dor, lesões e recuperação.</p>
+        </a>
+        <a class="pillar pillar-pilates" href="#pilates" data-reveal style="--d:1">
+          <span class="pillar-tag">Movimento</span>
+          <h3>Pilates</h3>
+          <p>Aulas em turmas reduzidas, com acompanhamento de perto em cada exercício.</p>
+        </a>
+        <a class="pillar pillar-psico" href="#psicologia" data-reveal style="--d:2">
+          <span class="pillar-tag">Mente</span>
+          <h3>Psicologia</h3>
+          <p>Um espaço seguro e sigiloso para falar sobre o que pesa no seu dia a dia.</p>
+        </a>
+        <a class="pillar pillar-nutri" href="#nutricao" data-reveal style="--d:3">
+          <span class="pillar-tag">Rotina</span>
+          <h3>Nutrição</h3>
+          <p>Alimentação possível para a sua vida real, sem dietas da moda.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ FISIOTERAPIA (storytelling com mídia fixa) ============ -->
+    <section class="section fisio" id="fisioterapia" aria-labelledby="fisio-titulo">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Fisioterapia</p>
+          <h2 id="fisio-titulo">Fisioterapia que começa entendendo o seu corpo</h2>
+          <p class="lead">Nada de protocolo igual para todo mundo. Nas unidades da NUAPSI em Águas Claras e Sobradinho, o tratamento nasce da sua avaliação e muda junto com a sua evolução.</p>
+        </div>
+
+        <div class="story">
+          <div class="story-media">
+            <div class="media story-frame" data-label="Foto: sala de atendimento">
+              <img src="assets/images/espaco-2.webp" alt="Sala da NUAPSI com cadillac, reformer, chair e barrel" width="1200" height="900" loading="lazy" decoding="async">
+              <p class="story-caption" aria-live="polite">Etapa 1 · Avaliação</p>
+            </div>
+          </div>
+
+          <ol class="story-steps">
+            <li class="step is-active" data-step="Etapa 1 · Avaliação">
+              <span class="step-num">01</span>
+              <h3>Avaliação completa</h3>
+              <p>Conversa sobre seu histórico, sua rotina e o que te incomoda, seguida de testes de movimento, força e postura. Se tiver exames, traga.</p>
+            </li>
+            <li class="step" data-step="Etapa 2 · Plano">
+              <span class="step-num">02</span>
+              <h3>Plano individual</h3>
+              <p>Você sai sabendo o que vamos trabalhar, com que frequência e por quê. Tudo explicado em linguagem simples.</p>
+            </li>
+            <li class="step" data-step="Etapa 3 · Sessões">
+              <span class="step-num">03</span>
+              <h3>Sessões acompanhadas</h3>
+              <p>Exercícios terapêuticos, terapia manual e recursos indicados para o seu caso, sempre com o fisioterapeuta ao seu lado.</p>
+            </li>
+            <li class="step" data-step="Etapa 4 · Reavaliação">
+              <span class="step-num">04</span>
+              <h3>Reavaliação e próximos passos</h3>
+              <p>De tempos em tempos, medimos de novo e ajustamos o plano. Quando fizer sentido, a transição para o pilates acontece aqui dentro.</p>
+            </li>
+          </ol>
+        </div>
+
+        <div class="areas" data-reveal>
+          <h3>Áreas de atendimento</h3>
+          <ul class="chips">
+            <li>Ortopédica e traumatológica</li>
+            <li>Dores na coluna</li>
+            <li>Pós-operatório</li>
+            <li>Esportiva</li>
+            <li>Postural</li>
+            <li class="chip-more">E outras áreas</li>
+          </ul>
+          <p class="areas-note">Não encontrou o seu caso na lista? Atendemos também outras condições. <a href="#unidades">Conte para a gente no WhatsApp</a> e a equipe avalia como pode te ajudar.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PILATES (imersivo) ============ -->
+    <section class="pilates" id="pilates" aria-labelledby="pilates-titulo">
+      <div class="immersive" data-immersive>
+        <div class="immersive-sticky">
+          <div class="media immersive-frame" data-label="Vídeo: aula de pilates nos aparelhos">
+            <video poster="assets/images/poster-pilates.webp" muted loop playsinline preload="none" aria-hidden="true">
+              <source src="assets/videos/pilates.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="immersive-text container">
+            <p class="eyebrow">Pilates</p>
+            <h2 id="pilates-titulo">Pilates: mais que exercício,<br>é qualidade de vida.</h2>
+            <p>Respiração, controle e força trabalhados com calma, no seu ritmo, com um instrutor olhando cada detalhe.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section pilates-body">
+        <div class="container">
+          <div class="pilates-gallery">
+            <figure class="clip" data-parallax="-0.04" data-reveal>
+              <div class="media clip-media" data-label="Vídeo: Aula no reformer: aluna trabalha as pernas com as alças">
+                <video poster="assets/images/poster-pilates-reformer.webp" muted loop playsinline preload="none" aria-hidden="true">
+                  <source src="assets/videos/pilates-reformer.mp4" type="video/mp4">
+                </video>
+              </div>
+              <figcaption><strong>Reformer</strong> Exercícios deitados com molas e alças, trabalhando pernas, abdômen e controle do movimento.</figcaption>
+            </figure>
+            <figure class="clip clip-offset" data-parallax="0.05" data-reveal style="--d:1">
+              <div class="media clip-media" data-label="Vídeo: Aluna sentada no reformer puxando as alças">
+                <video poster="assets/images/poster-pilates-forca.webp" muted loop playsinline preload="none" aria-hidden="true">
+                  <source src="assets/videos/pilates-forca.mp4" type="video/mp4">
+                </video>
+              </div>
+              <figcaption><strong>Força com apoio</strong> Sentada no reformer, a aluna fortalece braços e costas no próprio ritmo.</figcaption>
+            </figure>
+            <figure class="clip" data-parallax="-0.03" data-reveal style="--d:2">
+              <div class="media clip-media" data-label="Vídeo: Aluna alongando com apoio na barra">
+                <video poster="assets/images/poster-pilates-alongamento.webp" muted loop playsinline preload="none" aria-hidden="true">
+                  <source src="assets/videos/pilates-alongamento.mp4" type="video/mp4">
+                </video>
+              </div>
+              <figcaption><strong>Alongamento</strong> Exercícios em pé com a barra para alongar a coluna e a parte de trás das pernas.</figcaption>
+            </figure>
+          </div>
+
+          <div class="pilates-for" data-reveal>
+            <div>
+              <h3>Para quem é o pilates?</h3>
+              <p>Para quem nunca fez atividade física e para quem já treina. A aula é adaptada ao seu corpo, sem exigir experiência ou flexibilidade.</p>
+            </div>
+            <ul class="check-list">
+              <li>Quem quer mais consciência corporal e postura</li>
+              <li>Quem está saindo da fisioterapia e quer seguir se movimentando</li>
+              <li>Quem passa o dia sentado e sente o corpo travado</li>
+              <li>Gestantes e pessoas acima de 60 anos, com avaliação prévia</li>
+            </ul>
+            <a class="btn btn-primary" href="#unidades">Quero conhecer o pilates</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NOSSO ESPAÇO (fotos reais) ============ -->
+    <section class="section espaco" id="espaco" aria-labelledby="espaco-titulo">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Nosso espaço</p>
+          <h2 id="espaco-titulo">Estúdio completo e climatizado</h2>
+          <p class="lead">Cadillac, reformer, chair e barrel em salas amplas e iluminadas, com espelhos para você acompanhar cada movimento.</p>
+        </div>
+        <!-- Carrossel com passagem automática (autoplay). A lógica fica no script.js, bloco 8. -->
+        <div class="carousel" data-carousel aria-roledescription="carrossel" aria-label="Fotos do estúdio" data-reveal>
+          <div class="carousel-track" data-track tabindex="0">
+            <figure class="space-item" role="group" aria-roledescription="slide" aria-label="Foto 1 de 6">
+              <img src="assets/images/espaco-1.webp" alt="Sala de pilates com ladder barrel, reformer e bolas de equilíbrio" width="1200" height="900" loading="lazy" decoding="async">
+            </figure>
+            <figure class="space-item" role="group" aria-roledescription="slide" aria-label="Foto 2 de 6">
+              <img src="assets/images/espaco-4.webp" alt="Reformers lado a lado no estúdio, com cadillac ao fundo" width="900" height="1200" loading="lazy" decoding="async">
+            </figure>
+            <figure class="space-item" role="group" aria-roledescription="slide" aria-label="Foto 3 de 6">
+              <img src="assets/images/espaco-3.webp" alt="Estúdio amplo com espelhos, step barrel e vários aparelhos" width="1200" height="900" loading="lazy" decoding="async">
+            </figure>
+            <figure class="space-item" role="group" aria-roledescription="slide" aria-label="Foto 4 de 6">
+              <img src="assets/images/espaco-6.webp" alt="Ladder barrel e cadillac em sala iluminada" width="900" height="1200" loading="lazy" decoding="async">
+            </figure>
+            <figure class="space-item" role="group" aria-roledescription="slide" aria-label="Foto 5 de 6">
+              <img src="assets/images/espaco-5.webp" alt="Reformer, chair e spine corrector no estúdio" width="900" height="1200" loading="lazy" decoding="async">
+            </figure>
+            <figure class="space-item" role="group" aria-roledescription="slide" aria-label="Foto 6 de 6">
+              <img src="assets/images/espaco-2.webp" alt="Cadillac, chair e barrel na sala de atendimento" width="1200" height="900" loading="lazy" decoding="async">
+            </figure>
+          </div>
+          <div class="carousel-controls">
+            <button class="carousel-btn" type="button" data-prev aria-label="Foto anterior">←</button>
+            <button class="carousel-btn carousel-pause" type="button" data-toggle aria-pressed="false" aria-label="Pausar passagem automática">❚❚</button>
+            <button class="carousel-btn" type="button" data-next aria-label="Próxima foto">→</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PSICOLOGIA ============ -->
+    <section class="section psico" id="psicologia" aria-labelledby="psico-titulo">
+      <div class="container psico-grid">
+        <div class="psico-intro" data-reveal>
+          <p class="eyebrow">Psicologia</p>
+          <h2 id="psico-titulo">Psicologia: cuidar da mente também é cuidar do corpo</h2>
+          <p class="lead">Ansiedade, cansaço, luto, mudanças, relações. A psicoterapia é um espaço para entender o que você sente, no seu tempo, com escuta ética e sigilo profissional.</p>
+          <a class="text-link psico-link" href="#unidades">Agendar psicoterapia →</a>
+
+          <div class="breath" aria-hidden="true">
+            <div class="breath-circle"><span class="breath-word">Inspire</span></div>
+            <p class="breath-hint">Respire junto com o círculo por alguns segundos.</p>
+          </div>
+        </div>
+
+        <div class="psico-cards">
+          <article class="psico-card" data-reveal>
+            <h3>Psicoterapia individual</h3>
+            <p>Um espaço só seu para falar sem medo de julgamento. Sessões semanais com abordagem e objetivos definidos junto com você, no seu ritmo.</p>
+          </article>
+          <article class="psico-card" data-reveal style="--d:1">
+            <h3>Adolescentes</h3>
+            <p>Escuta acolhedora para quem está atravessando mudanças, pressões e dúvidas. Atendimento a partir de 11 anos, com orientação à família quando fizer sentido.</p>
+          </article>
+          <article class="psico-card" data-reveal style="--d:2">
+            <h3>Presencial ou online</h3>
+            <p>Sessões na clínica ou por videochamada, com a mesma privacidade e cuidado.</p>
+          </article>
+          <article class="psico-card" data-reveal style="--d:3">
+            <h3>Dor e emoção</h3>
+            <p>Quando a dor física e o estresse andam juntos, psicologia e fisioterapia podem caminhar lado a lado.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NUTRIÇÃO ============ -->
+    <section class="section nutri" id="nutricao" aria-labelledby="nutri-titulo">
+      <div class="container nutri-grid">
+        <div class="media nutri-media" data-reveal>
+          <img src="assets/images/nutricao-1000.jpg" alt="Profissional de nutrição conversando com uma pessoa durante uma consulta, com frutas e plano alimentar sobre a mesa" width="1000" height="1379" loading="lazy" decoding="async">
+        </div>
+        <div data-reveal style="--d:1">
+          <p class="eyebrow">Nutrição</p>
+          <h2 id="nutri-titulo">Nutrição que cabe na sua rotina</h2>
+          <p class="lead">Plano alimentar individual, construído a partir dos seus hábitos, gostos e objetivos de saúde. Também apoiamos quem pratica pilates ou está em reabilitação.</p>
+          <a class="text-link" href="#unidades">Agendar consulta de nutrição →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section faq" id="faq" aria-labelledby="faq-titulo">
+      <div class="container faq-grid">
+        <div data-reveal>
+          <p class="eyebrow">Antes de agendar</p>
+          <h2 id="faq-titulo">Perguntas frequentes</h2>
+          <p>Não achou sua dúvida? Chame a gente no WhatsApp.</p>
+        </div>
+        <div class="faq-list" data-reveal style="--d:1">
+          <details>
+            <summary>Preciso de pedido médico para fazer fisioterapia?</summary>
+            <p><strong>Particular:</strong> não é obrigatório. O fisioterapeuta faz a própria avaliação.</p>
+            <p><strong>Pelo plano de saúde:</strong> é obrigatório apresentar o pedido médico com:</p>
+            <ul class="faq-checklist">
+              <li>carimbo do médico;</li>
+              <li>CID (código da doença ou condição);</li>
+              <li>data de no máximo 30 dias.</li>
+            </ul>
+            <p>Se tiver exames ou laudos, traga na primeira consulta.</p>
+          </details>
+          <details>
+            <summary>Nunca fiz pilates. Posso começar?</summary>
+            <p>Pode. Antes da primeira aula fazemos uma avaliação para adaptar os exercícios ao seu corpo e ao seu momento.</p>
+          </details>
+          <details>
+            <summary>Vocês atendem convênio?</summary>
+            <p><strong>Atendemos diversos convênios!</strong></p>
+            <p>No Centro Clínico Nuapsi, buscamos facilitar o seu acesso ao cuidado com a saúde. Trabalhamos com diversos convênios, oferecendo atendimento em Psicologia, Fisioterapia e Nutrição.</p>
+            <p>Veja a lista na seção <a href="#convenios">Convênios</a>. <strong><a href="#unidades">Consulte pelo WhatsApp se seu convênio está disponível e agende seu atendimento.</a></strong></p>
+            <p>Estamos prontos para acolher você!</p>
+          </details>
+          <details>
+            <summary>A psicoterapia pode ser online?</summary>
+            <p>Sim! A NUAPSI oferece atendimento em psicoterapia online, com sigilo e acolhimento. <a href="#unidades">Fale com a gente pelo WhatsApp</a> para saber mais e agendar.</p>
+          </details>
+          <details>
+            <summary>Quanto tempo dura cada sessão?</summary>
+            <p>A aula de <strong>pilates</strong> dura <strong>1 hora</strong>. As sessões de <strong>fisioterapia</strong>, <strong>psicologia</strong> e <strong>nutrição</strong> duram <strong>40 minutos</strong>.</p>
+          </details>
+          <details>
+            <summary>Onde ficam as unidades?</summary>
+            <p>A NUAPSI tem 4 unidades. Em Águas Claras: Águas Claras Shopping (Av. das Araucárias, 1835/2005, salas 303/304), AMMA (Hospital Amma, Av. das Araucárias, 785, sala 314) e One (R. das Paineiras, Lote 06, sala 39). Em Sobradinho: Residencial Morada dos Nobres. Veja o WhatsApp de cada uma na seção <a href="#unidades">Unidades</a>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ UNIDADES ============ -->
+    <section class="section unidades" id="unidades" aria-labelledby="unidades-titulo">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Unidades</p>
+          <h2 id="unidades-titulo">Escolha a unidade mais perto de você</h2>
+          <p class="lead">Três unidades em Águas Claras e uma em Sobradinho. Cada uma tem o próprio WhatsApp: é só tocar no botão para conversar com a recepção.</p>
+        </div>
+        <div class="units">
+          <article class="unit" data-reveal style="--d:0">
+            <h3>Águas Claras Shopping</h3>
+            <address class="unit-addr">Av. das Araucárias, 1835/2005, 3º andar<br>Salas 303/304, Águas Claras · CEP 71936-250</address>
+            <a class="unit-map" href="https://www.google.com/maps/search/?api=1&query=%C3%81guas%20Claras%20Shopping%2C%20Av.%20das%20Arauc%C3%A1rias%201835%2C%20%C3%81guas%20Claras%2C%20Bras%C3%ADlia%20-%20DF" target="_blank" rel="noopener">Ver no mapa ↗</a>
+            <p class="unit-phone">(61) 99318-8682</p>
+            <a class="btn btn-whats" href="https://wa.me/5561993188682?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20NUAPSI%20e%20quero%20agendar%20na%20unidade%20%C3%81guas%20Claras%20Shopping." target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6Z"/></svg> Chamar no WhatsApp</a>
+          </article>
+          <article class="unit" data-reveal style="--d:1">
+            <h3>AMMA</h3>
+            <address class="unit-addr">Hospital Amma · Av. das Araucárias, 785<br>3º andar, sala 314 · Norte, Águas Claras</address>
+            <a class="unit-map" href="https://www.google.com/maps/search/?api=1&query=Hospital%20Amma%2C%20Av.%20das%20Arauc%C3%A1rias%20785%2C%20%C3%81guas%20Claras%2C%20Bras%C3%ADlia%20-%20DF" target="_blank" rel="noopener">Ver no mapa ↗</a>
+            <p class="unit-phone">(61) 99580-7784</p>
+            <a class="btn btn-whats" href="https://wa.me/5561995807784?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20NUAPSI%20e%20quero%20agendar%20na%20unidade%20AMMA." target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6Z"/></svg> Chamar no WhatsApp</a>
+          </article>
+          <article class="unit" data-reveal style="--d:2">
+            <h3>One</h3>
+            <address class="unit-addr">R. das Paineiras, Lote 06<br>2º andar, sala 39 · Norte, Águas Claras</address>
+            <a class="unit-map" href="https://www.google.com/maps/search/?api=1&query=Rua%20das%20Paineiras%20Lote%2006%2C%20%C3%81guas%20Claras%2C%20Bras%C3%ADlia%20-%20DF" target="_blank" rel="noopener">Ver no mapa ↗</a>
+            <p class="unit-phone">(61) 99520-9443</p>
+            <a class="btn btn-whats" href="https://wa.me/5561995209443?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20NUAPSI%20e%20quero%20agendar%20na%20unidade%20One." target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6Z"/></svg> Chamar no WhatsApp</a>
+          </article>
+          <article class="unit" data-reveal style="--d:3">
+            <h3>Sobradinho</h3>
+            <address class="unit-addr">Residencial Morada dos Nobres<br>Sobradinho, DF</address>
+            <a class="unit-map" href="https://www.google.com/maps/search/?api=1&query=Residencial%20Morada%20dos%20Nobres%2C%20Sobradinho%20-%20DF" target="_blank" rel="noopener">Ver no mapa ↗</a>
+            <p class="unit-phone">(61) 99561-8604</p>
+            <a class="btn btn-whats" href="https://wa.me/5561995618604?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20NUAPSI%20e%20quero%20agendar%20na%20unidade%20Sobradinho." target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6Z"/></svg> Chamar no WhatsApp</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTATO ============ -->
+    <section class="section contato" id="contato" aria-labelledby="contato-titulo">
+      <div class="container contato-grid">
+        <div class="contato-info" data-reveal>
+          <p class="eyebrow">Contato</p>
+          <h2 id="contato-titulo">Vamos marcar sua avaliação?</h2>
+          <p class="lead">O jeito mais rápido é chamar a unidade mais perto de você no WhatsApp. Se preferir, deixe seus dados e a gente retorna.</p>
+
+          <a class="btn btn-sun" href="#unidades">Escolher unidade</a>
+
+          <dl class="info-list">
+            <div><dt>Unidades</dt><dd><a href="#unidades">3 em Águas Claras (Águas Claras Shopping, AMMA e One) e 1 em Sobradinho</a></dd></div>
+            <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/nuapsi_/" target="_blank" rel="noopener">@nuapsi_</a></dd></div>
+          </dl>
+        </div>
+
+        <!-- Formulário processado pelo Web3Forms (web3forms.com): funciona em qualquer hospedagem
+             e envia para o e-mail cadastrado na chave abaixo. A chave pode ficar visível no código. -->
+        <form class="form" name="contato" action="https://api.web3forms.com/submit" method="POST" data-reveal style="--d:1" novalidate>
+          <input type="hidden" name="access_key" value="f4577a8c-9f09-427f-9f5e-e64f31ce4f63">
+          <input type="hidden" name="subject" value="Novo contato pelo site da NUAPSI">
+          <input type="hidden" name="from_name" value="Site NUAPSI">
+          <p class="hidden-field" aria-hidden="true"><label>Não preencha: <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></p>
+
+          <div class="field">
+            <label for="nome">Nome</label>
+            <input id="nome" name="nome" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="whatsapp">WhatsApp</label>
+            <input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="(61) 90000-0000" required>
+          </div>
+          <div class="field">
+            <label for="interesse">Tenho interesse em</label>
+            <select id="interesse" name="interesse" required>
+              <option value="">Escolha uma opção</option>
+              <option>Fisioterapia</option>
+              <option>Pilates</option>
+              <option>Psicologia</option>
+              <option>Nutrição</option>
+              <option>Ainda não sei</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="unidade">Unidade de preferência</label>
+            <select id="unidade" name="unidade">
+              <option value="">Qualquer unidade</option>
+              <option>Águas Claras Shopping</option>
+              <option>AMMA</option>
+              <option>One</option>
+              <option>Sobradinho</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="mensagem">Mensagem <span>(opcional)</span></label>
+            <textarea id="mensagem" name="mensagem" rows="3"></textarea>
+          </div>
+          <label class="consent" for="consentimento">
+            <input id="consentimento" name="consentimento" type="checkbox" required>
+            <span>Concordo com o uso dos meus dados para retorno da NUAPSI, conforme a <a href="pages/politica-de-privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span>
+          </label>
+          <button class="btn btn-primary" type="submit">Enviar mensagem</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ RODAPÉ ============ -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="logo"><span class="logo-kicker">Centro Clínico</span> <span class="logo-mark">nuapsi</span></p>
+        <p>Psicologia | Nutrição | Fisioterapia<br>Cuidar de pessoas em todas as fases da vida.</p>
+      </div>
+      <div class="footer-legal">
+        <p>Site desenvolvido por Msweb</p>
+        <p><a href="pages/politica-de-privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a></p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span data-year>2026</span> NUAPSI. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Botão flutuante de WhatsApp -->
+  <a class="whats-float" href="#unidades" aria-label="Escolher uma unidade para conversar pelo WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4Z"/></svg>
+  </a>
+
+  <script src="js/script.js" defer></script>
 </body>
-
 </html>
