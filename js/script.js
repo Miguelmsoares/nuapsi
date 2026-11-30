@@ -117,33 +117,52 @@ if ('IntersectionObserver' in window) {
   etapas.forEach((etapa) => etapa.classList.add('is-active'));
 }
 
-/* ---------- 6. Vídeos: tocam só quando aparecem na tela ---------- */
+/* ---------- 6. Vídeos: tocam só quando aparecem na tela ----------
+   Os vídeos de baixo só começam a baixar quando aparecem (preload="none"), para a página abrir rápido.
+   Se o celular bloquear o vídeo automático (ex.: modo economia de bateria), aparece um botão ▶. */
 document.querySelectorAll('.media video').forEach((video) => {
   const moldura = video.closest('.media');
   const fonte = video.querySelector('source');
+  const ehHero = moldura.classList.contains('hero-media');
 
-  // Se o arquivo ainda não existe, mostra o fundo animado com a etiqueta
+  // Só esconde o vídeo quando o arquivo realmente falha ao carregar
   const semVideo = () => moldura.classList.add('no-video');
   if (fonte) fonte.addEventListener('error', semVideo);
   video.addEventListener('error', semVideo);
-  // O erro pode ter acontecido antes deste script rodar, então checamos também agora
-  if (video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) semVideo();
+
+  // Celulares só deixam o vídeo tocar sozinho se ele estiver mudo
+  video.muted = true;
+
+  // Botão ▶ de reserva (o vídeo do topo é só fundo, não precisa de botão)
+  let botaoPlay = null;
+  if (!ehHero) {
+    botaoPlay = document.createElement('button');
+    botaoPlay.type = 'button';
+    botaoPlay.className = 'video-play';
+    botaoPlay.setAttribute('aria-label', 'Reproduzir vídeo');
+    botaoPlay.hidden = true;
+    moldura.appendChild(botaoPlay);
+  }
+  const mostrarBotao = (mostrar) => { if (botaoPlay) botaoPlay.hidden = !mostrar; };
+
+  const tocar = () => {
+    const tentativa = video.play();
+    if (tentativa) tentativa.then(() => mostrarBotao(false)).catch(() => mostrarBotao(true));
+  };
+
+  // Quem toca no botão escolheu ver o vídeo: funciona mesmo com bloqueio automático
+  if (botaoPlay) botaoPlay.addEventListener('click', tocar);
 
   if (reduzMovimento) {
     video.removeAttribute('autoplay');
     video.pause();
+    mostrarBotao(true);
     return;
   }
 
   const observadorVideo = new IntersectionObserver(([entrada]) => {
-    if (entrada.isIntersecting) {
-      video.play().catch(() => {
-        // alguns navegadores bloqueiam o autoplay; se o arquivo não existir, mostra a etiqueta
-        if (video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) semVideo();
-      });
-    } else {
-      video.pause();
-    }
+    if (entrada.isIntersecting) tocar();
+    else video.pause();
   }, { threshold: 0.2 });
   observadorVideo.observe(video);
 });
