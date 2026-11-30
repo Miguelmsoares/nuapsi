@@ -152,6 +152,8 @@ document.querySelectorAll('.media video').forEach((video) => {
 
   // Quem toca no botão escolheu ver o vídeo: funciona mesmo com bloqueio automático
   if (botaoPlay) botaoPlay.addEventListener('click', tocar);
+  // Se o navegador começar o vídeo sozinho depois (ex.: iPhone espera o vídeo ficar visível), some o botão
+  video.addEventListener('playing', () => mostrarBotao(false));
 
   if (reduzMovimento) {
     video.removeAttribute('autoplay');
