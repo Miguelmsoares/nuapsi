@@ -10,8 +10,11 @@ const reduzMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').mat
 const header = document.querySelector('.site-header');
 const progresso = document.querySelector('.scroll-progress');
 
+// Páginas sem vídeo escuro no topo usam <header data-solid>: o cabeçalho fica sempre claro.
+const headerSempreClaro = header.hasAttribute('data-solid');
+
 function aoRolarHeader() {
-  header.classList.toggle('is-scrolled', window.scrollY > 40);
+  header.classList.toggle('is-scrolled', headerSempreClaro || window.scrollY > 40);
   const total = document.documentElement.scrollHeight - window.innerHeight;
   progresso.style.setProperty('--progress', total > 0 ? window.scrollY / total : 0);
 }

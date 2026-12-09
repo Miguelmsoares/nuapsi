@@ -1,0 +1,450 @@
+/* =========================================================
+   NUAPSI — fisioterapia.css
+   Página /fisioterapia-aguas-claras/. Usa as variáveis e componentes do style.css
+   (cores, botões, cabeçalho, unidades, FAQ, pilates) e acrescenta só o que é novo.
+   Tudo aqui começa com "fx-" para não conflitar com o site principal.
+   ========================================================= */
+
+.page-fisio { background: var(--mist); }
+
+/* ---------- 1. Topo ---------- */
+.fx-hero {
+  position: relative; overflow: hidden; isolation: isolate;
+  padding-top: calc(76px + env(safe-area-inset-top, 0px) + clamp(2rem, 5vw, 4rem));
+  padding-bottom: clamp(3.5rem, 8vw, 6rem);
+  min-height: min(100svh, 920px);
+  display: grid; grid-template-columns: minmax(0, 1fr); align-items: center;
+}
+/* Palavra gigante ao fundo: anda para o lado conforme a rolagem (--hp, 0 a 1) */
+.fx-hero-word {
+  position: absolute; z-index: -1; left: 0; bottom: -.12em; margin: 0;
+  font: 800 clamp(7rem, 22vw, 20rem)/.8 var(--font-display); letter-spacing: -.05em;
+  color: transparent; -webkit-text-stroke: 1.5px rgba(75, 42, 138, .12);
+  white-space: nowrap; pointer-events: none; user-select: none;
+  transform: translateX(calc(-18% * var(--hp, 0)));
+}
+/* Manchas de cor do degradê do logo, que seguem levemente o mouse (--mx, --my) */
+.fx-orb {
+  position: absolute; z-index: -1; border-radius: 50%; filter: blur(70px); opacity: .55; pointer-events: none;
+  transition: transform 1.2s var(--ease);
+}
+.fx-orb-a {
+  width: 46vw; height: 46vw; max-width: 620px; max-height: 620px; right: -10vw; top: -8vw;
+  background: radial-gradient(circle, rgba(123, 79, 230, .55), transparent 65%);
+  transform: translate(calc(var(--mx, 0) * 30px), calc(var(--my, 0) * 30px));
+}
+.fx-orb-b {
+  width: 38vw; height: 38vw; max-width: 520px; max-height: 520px; left: -12vw; bottom: -10vw;
+  background: radial-gradient(circle, rgba(43, 183, 168, .5), transparent 65%);
+  transform: translate(calc(var(--mx, 0) * -24px), calc(var(--my, 0) * -24px));
+}
+
+.fx-hero-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+
+.fx-crumbs { font-size: .88rem; color: var(--ink-soft); margin-bottom: 1.4rem; }
+.fx-crumbs a { color: var(--brand); font-weight: 700; text-underline-offset: 3px; }
+.fx-crumbs span[aria-hidden] { margin-inline: .35rem; opacity: .5; }
+
+/* Título: cada palavra sobe de dentro de uma "janela" (overflow hidden) */
+.fx-title {
+  font-size: clamp(3rem, 8.4vw, 7rem); line-height: .98; letter-spacing: -.035em;
+  margin-bottom: .4em; max-width: 11ch;
+}
+/* padding em cima/embaixo: a "janela" não corta acentos (Á) nem letras como g e p */
+.fx-title .w { display: inline-block; overflow: hidden; vertical-align: top; padding: .14em 0 .1em; margin: -.14em 0 -.1em; }
+.fx-title .w > span { display: inline-block; animation: fx-up 1.1s var(--ease) both; animation-delay: calc(var(--i, 0) * 110ms + 120ms); }
+.fx-grad > span {
+  background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+/* "Águas" e "Claras" são palavras separadas (para quebrar linha no celular),
+   mas o degradê continua de uma para a outra */
+.fx-grad-a > span { background-size: 210% 100%; background-position: 0 0; }
+.fx-grad-b > span { background-size: 180% 100%; background-position: 100% 0; }
+@keyframes fx-up { from { transform: translateY(105%); } to { transform: none; } }
+
+.fx-in { animation: rise .9s var(--ease) both; animation-delay: calc(var(--d, 0) * 110ms + 200ms); }
+
+.fx-hero-text { font-size: clamp(1.08rem, 1.6vw, 1.3rem); color: var(--ink-soft); max-width: 44ch; }
+.fx-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.4rem; margin: 1.8rem 0 2.2rem; }
+
+.fx-badges { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
+.fx-badges li {
+  display: flex; align-items: center; gap: .55rem;
+  padding: .55rem .95rem .55rem .65rem; border-radius: 999px;
+  background: rgba(255, 255, 255, .75); border: 1px solid rgba(75, 42, 138, .1);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  font-size: .9rem; line-height: 1.3;
+}
+.fx-badges svg {
+  flex: none; width: 28px; height: 28px; padding: 5px; border-radius: 50%;
+  background: var(--turquoise-soft); fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+.fx-badges a { color: var(--brand); font-weight: 600; font-size: .84rem; text-underline-offset: 3px; white-space: nowrap; }
+
+/* Composição de fotos em camadas */
+.fx-hero-visual { position: relative; aspect-ratio: 4 / 5; max-height: 74vh; justify-self: end; width: 100%; max-width: 520px; }
+.fx-hero-photo {
+  position: absolute; inset: 0 12% 6% 0; margin: 0; overflow: hidden;
+  border-radius: 200px 200px var(--radius) var(--radius); /* arco no topo: lembra uma janela, suaviza a foto */
+  animation: fx-mask 1.4s var(--ease) .15s both;
+  box-shadow: 0 40px 80px -40px rgba(46, 26, 90, .45);
+}
+.fx-hero-photo img {
+  width: 100%; height: 100%; object-fit: cover;
+  transform: scale(calc(1.14 - .1 * var(--hp, 0))) translate(calc(var(--mx, 0) * -8px), calc(var(--my, 0) * -8px));
+  transition: transform .6s var(--ease);
+}
+@keyframes fx-mask { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+.fx-hero-clip {
+  position: absolute; right: 0; bottom: 0; width: 42%; aspect-ratio: 9 / 13;
+  border-radius: var(--radius); border: 5px solid var(--paper);
+  box-shadow: 0 30px 60px -25px rgba(46, 26, 90, .55);
+  animation: rise 1s var(--ease) .75s both;
+  translate: calc(var(--mx, 0) * 14px) calc(var(--my, 0) * 14px + var(--hp, 0) * -60px);
+  transition: translate .6s var(--ease);
+}
+.fx-hero-chip {
+  position: absolute; left: -6%; top: 14%; margin: 0; max-width: 15rem;
+  display: flex; gap: .6rem; align-items: center;
+  padding: .7rem 1rem; border-radius: var(--radius-sm);
+  background: var(--paper); color: var(--ink); font-size: .88rem; font-weight: 700; line-height: 1.3;
+  box-shadow: 0 18px 40px -18px rgba(46, 26, 90, .4);
+  animation: rise 1s var(--ease) 1s both;
+  translate: calc(var(--mx, 0) * -12px) calc(var(--my, 0) * -12px);
+  transition: translate .6s var(--ease);
+}
+.fx-pulse { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--turquoise); box-shadow: 0 0 0 0 rgba(43, 183, 168, .6); animation: fx-ping 2s infinite; }
+@keyframes fx-ping { 70% { box-shadow: 0 0 0 10px rgba(43, 183, 168, 0); } 100% { box-shadow: 0 0 0 0 rgba(43, 183, 168, 0); } }
+
+/* ---------- 2. Quando procurar ---------- */
+.fx-sintomas { background: var(--paper); }
+.fx-sintomas-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+.fx-sinais { list-style: none; margin: 2rem 0 0; padding: 0; counter-reset: sinal; }
+.fx-sinais li {
+  counter-increment: sinal; position: relative;
+  padding: 1.05rem 1rem 1.05rem 3.6rem; border-top: 1px solid rgba(46, 26, 90, .1);
+  font: 600 clamp(1.05rem, 1.7vw, 1.28rem)/1.35 var(--font-display);
+  color: var(--ink-soft); transition: color .4s, background-color .4s, padding .4s var(--ease);
+  border-radius: var(--radius-sm); cursor: default;
+}
+.fx-sinais li:last-child { border-bottom: 1px solid rgba(46, 26, 90, .1); }
+.fx-sinais li::before {
+  content: counter(sinal, decimal-leading-zero); position: absolute; left: 1rem; top: 1.2rem;
+  font-size: .8rem; font-weight: 800; letter-spacing: .08em; color: var(--brand); opacity: .6;
+}
+.fx-sinais li.is-on { color: var(--ink); background: var(--mist); padding-left: 4rem; }
+.fx-sinais li.is-on::before { opacity: 1; color: var(--orange); }
+.fx-sinais-note { margin-top: 1.4rem; color: var(--ink-soft); }
+.fx-sinais-note a { color: var(--brand); font-weight: 700; text-underline-offset: 3px; }
+
+.fx-figure-wrap { position: relative; justify-self: center; width: min(100%, 340px); }
+.fx-figure-wrap::before { /* fundo circular suave */
+  content: ""; position: absolute; inset: 8% -10%; z-index: 0; border-radius: 50%;
+  background: radial-gradient(circle, var(--mist) 0%, rgba(244, 241, 250, 0) 70%);
+}
+.fx-figure { position: relative; z-index: 1; width: 100%; height: auto; overflow: visible; }
+/* As linhas do corpo "se desenham" conforme a seção entra na tela (--sp de 0 a 1) */
+.fx-body > * { stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--sp, 1)); }
+.fx-hot .ring { fill: rgba(43, 183, 168, .12); stroke: rgba(43, 183, 168, .35); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; transition: fill .4s, stroke .4s; }
+.fx-hot .dot { fill: var(--paper); stroke: var(--turquoise); stroke-width: 3; transition: fill .4s, stroke .4s; }
+.fx-hot.on .ring { fill: rgba(255, 122, 47, .16); stroke: rgba(255, 122, 47, .55); animation: fx-ring 1.6s var(--ease) infinite; }
+.fx-hot.on .dot { fill: var(--orange); stroke: var(--paper); }
+@keyframes fx-ring { 0% { transform: scale(.7); opacity: 1; } 100% { transform: scale(1.6); opacity: 0; } }
+.fx-figure-caption { position: absolute; right: 0; bottom: 0; margin: 0; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); opacity: .6; }
+
+/* ---------- 3. Tratamentos ---------- */
+.fx-trat { background: var(--mist); }
+.fx-trat-head {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1rem clamp(2rem, 5vw, 4.5rem); align-items: end;
+  margin-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+.fx-trat-head h2 { margin: 0; }
+.fx-trat-head .lead { margin: 0; }
+.fx-trat-list { list-style: none; margin: 0; padding: 0; }
+.fx-trat-item {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: grid; grid-template-columns: 4.5rem minmax(0, 1.1fr) minmax(0, 1.3fr) 15rem; gap: .4rem 2rem; align-items: center;
+  padding: 1.7rem 1.4rem; border-top: 1px solid rgba(46, 26, 90, .14);
+  border-radius: var(--radius-sm);
+  transition: color .45s var(--ease);
+}
+.fx-trat-item:last-child { border-bottom: 1px solid rgba(46, 26, 90, .14); }
+/* Faixa roxa que varre a linha ao passar o mouse */
+.fx-trat-item::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  background: linear-gradient(100deg, var(--brand-deep) 0%, var(--brand) 70%, #3f6fae 100%);
+  transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease);
+}
+.fx-trat-num { font: 800 .95rem/1 var(--font-display); letter-spacing: .08em; color: var(--brand); }
+.fx-trat-item h3 { margin: 0; font-size: clamp(1.35rem, 2.4vw, 1.9rem); font-weight: 800; }
+.fx-trat-item p { margin: 0; color: var(--ink-soft); }
+.fx-trat-item p a { color: var(--brand); font-weight: 700; text-underline-offset: 3px; }
+.fx-trat-tag {
+  justify-self: end; font-size: .78rem; font-weight: 700; letter-spacing: .04em;
+  padding: .35rem .8rem; border-radius: 999px; background: var(--turquoise-soft); color: var(--ink); white-space: nowrap;
+}
+@media (hover: hover) {
+  .fx-trat-item:hover { color: var(--paper); }
+  .fx-trat-item:hover::before { transform: scaleX(1); }
+  .fx-trat-item:hover p, .fx-trat-item:hover .fx-trat-num { color: #D9D0F2; }
+  .fx-trat-item:hover p a { color: #8FE6DC; }
+  .fx-trat-item:hover .fx-trat-tag { background: rgba(255, 255, 255, .14); color: var(--paper); }
+}
+.fx-trat-pilates h3 { background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media (hover: hover) { .fx-trat-pilates:hover h3 { background: none; color: var(--paper); } }
+
+/* ---------- 4. Como funciona (horizontal fixo no computador) ---------- */
+.fx-jornada { background: var(--brand-deep); color: var(--paper); position: relative; }
+.fx-jornada-sticky { padding-block: var(--space-section); }
+.fx-jornada .eyebrow { color: #8FE6DC; }
+.fx-jornada-head h2 { max-width: 18ch; }
+.fx-jornada-bar { height: 3px; border-radius: 3px; background: rgba(255, 255, 255, .12); margin: 1.5rem 0 0; max-width: 420px; overflow: hidden; }
+.fx-jornada-bar span { display: block; height: 100%; background: var(--gradient); transform-origin: left; transform: scaleX(var(--jp, 1)); }
+
+.fx-track {
+  list-style: none; margin: 2.5rem 0 0; padding: 0;
+  padding-left: max(20px, calc((100vw - var(--container)) / 2 + 20px));
+  padding-right: max(20px, calc((100vw - var(--container)) / 2 + 20px));
+  display: grid; gap: 1rem;
+}
+.fx-panel {
+  position: relative; overflow: hidden;
+  padding: clamp(1.6rem, 3vw, 2.6rem); border-radius: var(--radius);
+  background: rgba(255, 255, 255, .05); border: 1px solid rgba(187, 168, 245, .2);
+  transition: background-color .5s, border-color .5s, transform .6s var(--ease);
+}
+.fx-panel h3 { font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 800; color: var(--paper); margin-top: .4em; }
+.fx-panel p { color: #C9C2EA; max-width: 40ch; margin: 0; }
+.fx-panel .text-link { color: #8FE6DC; margin-top: 1rem; }
+.fx-panel-num {
+  display: block; font: 800 clamp(4.5rem, 9vw, 8rem)/.85 var(--font-display); letter-spacing: -.04em;
+  color: transparent; -webkit-text-stroke: 1.5px rgba(187, 168, 245, .45);
+}
+.fx-panel.is-active { background: rgba(255, 255, 255, .09); border-color: rgba(143, 230, 220, .45); }
+.fx-panel.is-active .fx-panel-num { -webkit-text-stroke-color: transparent; background: var(--gradient); -webkit-background-clip: text; background-clip: text; }
+.fx-panel-next { background: linear-gradient(135deg, rgba(123, 79, 230, .35), rgba(43, 183, 168, .25)); }
+
+/* Modo fixo: só quando o JS liga (.is-pinned), no computador e sem "reduzir movimento" */
+.fx-jornada.is-pinned .fx-jornada-sticky {
+  position: sticky; top: 0; height: 100vh; height: 100svh; padding-block: 0;
+  display: flex; flex-direction: column; justify-content: center; overflow: hidden;
+}
+.fx-jornada.is-pinned .fx-track {
+  display: flex; gap: 1.4rem; width: max-content;
+  transform: translate3d(var(--jx, 0px), 0, 0); will-change: transform;
+}
+.fx-jornada.is-pinned .fx-panel { width: min(42vw, 520px); min-height: 50vh; display: flex; flex-direction: column; justify-content: flex-end; }
+.fx-jornada.is-pinned .fx-panel-num { margin-bottom: auto; padding-bottom: 1rem; }
+
+/* ---------- 5. Pilates (ajustes sobre o bloco do site principal) ---------- */
+.page-fisio .pilates-for h3 { margin-bottom: .5rem; }
+.fx-espaco { margin-top: clamp(3.5rem, 8vw, 6rem); }
+.fx-espaco h3 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: .3em; }
+.fx-espaco-lead { color: var(--ink-soft); margin-bottom: 1.6rem; }
+/* Fotos das unidades são verticais: 4 por vez no computador, em pé */
+.fx-carousel .space-item { position: relative; flex-basis: calc((100% - 3 * clamp(.6rem, 1.5vw, 1rem)) / 4); aspect-ratio: 3 / 4; }
+.fx-carousel figcaption {
+  position: absolute; left: 12px; bottom: 12px;
+  padding: .3rem .75rem; border-radius: 999px;
+  background: rgba(255, 255, 255, .92); color: var(--ink);
+  font-size: .8rem; font-weight: 800; letter-spacing: .04em;
+}
+
+/* ---------- 6. Corpo e mente ---------- */
+.fx-integrado { background: var(--night); color: #E9E5FA; }
+.fx-integrado .eyebrow { color: var(--lilac); }
+.fx-integrado .lead { color: #C9C2EA; }
+.fx-integrado-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+.fx-esp { list-style: none; margin: 0; padding: 0; }
+.fx-esp-link {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 1rem;
+  padding: 1.1rem .2rem; border-bottom: 1px solid rgba(187, 168, 245, .22);
+  text-decoration: none; color: var(--paper);
+  font: 800 clamp(1.9rem, 4.4vw, 3.4rem)/1.05 var(--font-display); letter-spacing: -.03em;
+  transition: padding .45s var(--ease), color .3s;
+}
+.fx-esp li:first-child .fx-esp-link { border-top: 1px solid rgba(187, 168, 245, .22); }
+.fx-esp-link > span { margin-right: auto; }
+.fx-esp-link small { font: 700 .75rem/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--lilac); }
+a.fx-esp-link::after { content: "→"; font-size: .5em; color: #8FE6DC; transition: transform .4s var(--ease); }
+a.fx-esp-link:hover { padding-left: 1rem; color: #CBBDFB; }
+a.fx-esp-link:hover::after { transform: translateX(6px); }
+.fx-esp-link.is-here > span { background: linear-gradient(90deg, #B49BFF 0%, #5FE0D2 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* ---------- 7. Convênios ---------- */
+.fx-conv { background: var(--paper); overflow: hidden; }
+.fx-kinetic { margin-bottom: clamp(2.5rem, 6vw, 4rem); }
+.fx-kinetic-track {
+  display: flex; width: max-content;
+  transform: translate3d(calc(-30% * var(--kx, 0)), 0, 0);
+}
+.fx-kinetic span {
+  font: 800 clamp(3rem, 9vw, 8rem)/1 var(--font-display); letter-spacing: -.04em;
+  padding-right: .5em; white-space: nowrap; color: var(--ink);
+}
+.fx-kinetic span:nth-child(even) { color: transparent; -webkit-text-stroke: 1.5px var(--brand); }
+.fx-kinetic span::after { content: "✳"; font-size: .35em; vertical-align: middle; margin-left: .5em; color: var(--turquoise); -webkit-text-stroke: 0; }
+.fx-conv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+.fx-conv-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.fx-conv-list li {
+  display: grid; gap: .35rem; align-content: start; padding: 1.4rem; border-radius: var(--radius);
+  background: var(--mist); border: 1px solid rgba(75, 42, 138, .08);
+}
+.fx-conv-list strong { font: 800 1.25rem/1.2 var(--font-display); }
+.fx-conv-list strong::before {
+  content: ""; display: inline-block; width: 1.1rem; height: 1.1rem; margin-right: .5rem; vertical-align: -.12em; border-radius: 50%;
+  background: var(--turquoise-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%232E1A5A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/80% no-repeat;
+}
+.fx-conv-list span { color: var(--ink-soft); font-size: .95rem; }
+.fx-conv-list-3 { grid-template-columns: 1fr; gap: .7rem; }
+.fx-conv-list-3 li { padding: 1.1rem 1.3rem; }
+.fx-conv-busca { margin-top: clamp(2.5rem, 6vw, 4rem); }
+.fx-conv-busca .plans-search { max-width: 460px; margin-bottom: 1.4rem; }
+.fx-conv-busca .plan { background: var(--mist); }
+
+/* ---------- 8. Unidades (3 em vez de 4) ---------- */
+.fx-units { grid-template-columns: repeat(3, 1fr); }
+.fx-units .unit .btn { white-space: normal; }
+.fx-unit-photo {
+  width: calc(100% + 3.2rem); max-width: none; height: auto; margin: -1.6rem -1.6rem .8rem;
+  aspect-ratio: 16 / 10; object-fit: cover; object-position: center 55%;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+/* ---------- 9. FAQ: perguntas como H3 ---------- */
+.fx-faq summary h3 { display: inline; font: inherit; letter-spacing: normal; margin: 0; }
+
+/* ---------- 10. Chamada final ---------- */
+.fx-cta {
+  position: relative; overflow: hidden; isolation: isolate;
+  background: var(--brand-deep); color: var(--paper);
+  padding-block: clamp(5rem, 12vw, 9rem); text-align: center;
+}
+.fx-cta::before {
+  content: ""; position: absolute; inset: -40% -10% auto; height: 120%; z-index: -1;
+  background:
+    radial-gradient(40% 50% at 30% 50%, rgba(123, 79, 230, .55), transparent 70%),
+    radial-gradient(35% 45% at 72% 55%, rgba(43, 183, 168, .45), transparent 70%);
+  animation: fx-float 16s ease-in-out infinite alternate;
+}
+@keyframes fx-float { to { transform: translate3d(4%, 6%, 0) scale(1.08); } }
+.fx-cta .eyebrow { color: #8FE6DC; }
+.fx-cta-title { font-size: clamp(2.6rem, 7.5vw, 6.2rem); line-height: 1; letter-spacing: -.035em; max-width: 16ch; margin-inline: auto; }
+.fx-grad-light { background: linear-gradient(90deg, #B49BFF 0%, #5FE0D2 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.fx-cta-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; margin-top: 2rem; }
+
+/* Botões "magnéticos": seguem um pouco o mouse (o JS define --bx e --by) */
+.fx-magnet { translate: var(--bx, 0px) var(--by, 0px); transition: transform .3s var(--ease), translate .35s var(--ease), box-shadow .3s; }
+
+/* ---------- 11. Rodapé ---------- */
+.fx-footer-grid { grid-template-columns: 1.3fr 1fr 1fr; }
+.fx-footer-title { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: #8FE6DC; margin-bottom: .8rem; }
+.fx-footer-links { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
+.site-footer a { text-underline-offset: 3px; }
+.fx-rt { margin: 1rem 0 .3rem; color: var(--paper); }
+
+/* ---------- 12. Escolha da unidade (janela) ---------- */
+.fx-picker {
+  width: min(92vw, 480px); padding: clamp(1.6rem, 4vw, 2.2rem); border: 0; border-radius: var(--radius);
+  background: var(--paper); color: var(--ink);
+  box-shadow: 0 40px 90px -30px rgba(30, 17, 64, .6);
+}
+.fx-picker::backdrop { background: rgba(30, 17, 64, .55); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.fx-picker[open] { animation: fx-pop .45s var(--ease); }
+@keyframes fx-pop { from { opacity: 0; transform: translateY(20px) scale(.97); } }
+.fx-picker h2 { font-size: clamp(1.5rem, 4vw, 1.9rem); margin-bottom: 1.2rem; padding-right: 2rem; }
+.fx-picker .eyebrow { margin-bottom: .5rem; }
+.fx-picker-close {
+  position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; border-radius: 50%;
+  border: 0; background: var(--mist); color: var(--ink); font-size: 1.6rem; line-height: 1; cursor: pointer;
+}
+.fx-picker-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.fx-picker-list a {
+  display: grid; gap: .1rem; padding: 1rem 3rem 1rem 1.2rem; position: relative;
+  border-radius: var(--radius-sm); background: var(--mist); text-decoration: none;
+  border: 1.5px solid transparent; transition: border-color .25s, background-color .25s;
+}
+.fx-picker-list a::after { content: "→"; position: absolute; right: 1.2rem; top: 50%; translate: 0 -50%; color: #1C8A5A; font-weight: 800; transition: transform .3s var(--ease); }
+.fx-picker-list a:hover, .fx-picker-list a:focus-visible { border-color: #25D366; background: #EFFBF3; }
+.fx-picker-list a:hover::after { transform: translateX(4px); }
+.fx-picker-list strong { font: 800 1.15rem/1.2 var(--font-display); }
+.fx-picker-list span { font-size: .9rem; color: var(--ink-soft); }
+.fx-picker-note { margin: 1rem 0 0; font-size: .85rem; color: var(--ink-soft); }
+
+/* ---------- 13. WhatsApp fixo no celular ---------- */
+.fx-mobile-cta { display: none; }
+
+/* ---------- 14. Responsividade ---------- */
+@media (max-width: 1024px) {
+  .fx-carousel .space-item { flex-basis: calc((100% - 2 * clamp(.6rem, 1.5vw, 1rem)) / 3); aspect-ratio: 3 / 4; }
+}
+@media (max-width: 600px) {
+  .fx-carousel .space-item { flex-basis: 70%; }
+}
+@media (max-width: 1099px) {
+  .fx-units { grid-template-columns: repeat(3, 1fr); }
+  .fx-trat-item { grid-template-columns: 3.5rem minmax(0, 1fr) minmax(0, 1.2fr); }
+  .fx-trat-tag { display: none; }
+}
+@media (max-width: 960px) {
+  .fx-hero { min-height: auto; }
+  .fx-hero-grid, .fx-sintomas-grid, .fx-trat-head, .fx-integrado-grid, .fx-conv-grid { grid-template-columns: minmax(0, 1fr); }
+  .fx-hero-visual { justify-self: center; max-height: none; max-width: 460px; }
+  .fx-hero-chip { left: 0; }
+  .fx-figure-wrap { width: min(70%, 280px); order: -1; }
+  .fx-units { grid-template-columns: 1fr; max-width: 560px; }
+  .fx-footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 720px) {
+  .fx-title { font-size: clamp(2.7rem, 13vw, 4rem); }
+  .fx-hero-actions .btn { width: 100%; }
+  .fx-badges li { width: 100%; }
+  .fx-trat-item { grid-template-columns: 1fr; padding: 1.4rem .2rem; gap: .5rem; }
+  .fx-conv-list { grid-template-columns: 1fr; }
+  .fx-footer-grid { grid-template-columns: 1fr; }
+  .fx-sinais li { padding-left: 3rem; }
+  .fx-sinais li.is-on { padding-left: 3.2rem; }
+  .fx-sinais li::before { left: .7rem; }
+  /* No celular a bolinha some e entra a barra fixa no rodapé da tela */
+  .page-fisio .whats-float { display: none; }
+  .fx-mobile-cta {
+    display: block; position: fixed; z-index: 45; left: 0; right: 0; bottom: 0;
+    padding: .7rem max(14px, env(safe-area-inset-right, 0px)) calc(.7rem + env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px));
+    background: rgba(255, 255, 255, .92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 -8px 24px -12px rgba(46, 26, 90, .3);
+  }
+  .fx-mobile-cta .btn { width: 100%; }
+  .page-fisio .site-footer { padding-bottom: 6.5rem; }
+}
+
+/* ---------- 15. Quem pede menos movimento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .fx-hero-word, .fx-hero-photo img, .fx-hero-clip, .fx-hero-chip, .fx-orb, .fx-kinetic-track, .fx-magnet { transform: none !important; translate: none !important; }
+  .fx-body > * { stroke-dashoffset: 0; }
+}
+
+/* ---------- Área de toque no celular: links soltos com pelo menos 44px de altura ---------- */
+@media (pointer: coarse) {
+  .fx-crumbs a,
+  .fx-footer-links a,
+  .site-footer .footer-legal a { display: inline-flex; align-items: center; min-height: 44px; }
+  .fx-footer-links li { margin: 0; }
+  .site-footer .footer-legal p { margin-block: 0; }
+}
+
+/* ---------- Telas bem estreitas e celular deitado ---------- */
+/* Barra verde em uma linha só nos celulares pequenos (até 374px) */
+@media (max-width: 374px) {
+  .fx-cta-long { display: none; }
+  .fx-mobile-cta .btn { white-space: nowrap; padding-inline: 1rem; }
+}
+/* Janela de escolha da unidade: rola por dentro e fica compacta em telas baixas */
+.fx-picker { max-height: calc(100svh - 2rem); overflow-y: auto; overscroll-behavior: contain; }
+@media (max-height: 520px) {
+  .fx-picker { width: min(94vw, 760px); padding: 1.2rem 1.4rem; }
+  .fx-picker h2 { font-size: 1.35rem; margin-bottom: .8rem; }
+  .fx-picker-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fx-picker-list a { padding-right: 2.4rem; }
+  .fx-picker-list a::after { top: 1.15rem; right: 1rem; translate: none; }
+}
